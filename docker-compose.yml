@@ -3,3 +3,10 @@ services:
     build: ./backend
     ports:
       - "8000:8000"
+    environment:
+      BRANDHUNTER_DB: /app/app/data/brandhunter.db
+    volumes:
+      - brandhunter_data:/app/app/data
+
+volumes:
+  brandhunter_data:

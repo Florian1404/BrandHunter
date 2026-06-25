@@ -1,12 +1,13 @@
-from app.plugins.sources.seed_source import SemanticTerm
+from app.models.db_schemas import WordOut
 from app.services.text import title_word, slugify, is_clean
 
 SUFFIXES = ["Labs", "Works", "Studio", "Automation", "Data", "Logic", "Code", "Base", "Ops"]
 
-def generate_candidates(terms: list[SemanticTerm], include_suffixes: bool, include_compounds: bool, max_candidates: int) -> list[dict]:
+
+def generate_candidates_from_words(words: list[WordOut], include_suffixes: bool, include_compounds: bool, max_candidates: int) -> list[dict]:
     candidates = {}
 
-    def add(name: str, term: SemanticTerm):
+    def add(name: str, word: WordOut):
         if not is_clean(name):
             return
         slug = slugify(name)
@@ -16,20 +17,20 @@ def generate_candidates(terms: list[SemanticTerm], include_suffixes: bool, inclu
             candidates[slug] = {
                 "name": title_word(name),
                 "slug": slug,
-                "origin": term.origin,
-                "meanings": list(term.meanings),
-                "categories": list(term.categories),
+                "origin": word.origin,
+                "meanings": list(word.meanings),
+                "categories": list(word.categories),
             }
 
-    for term in terms:
-        add(term.word, term)
+    for word in words:
+        add(word.word, word)
         if include_suffixes:
             for suffix in SUFFIXES:
-                add(f"{term.word}{suffix}", term)
+                add(f"{word.word}{suffix}", word)
 
     if include_compounds:
-        for a in terms:
-            for b in terms:
+        for a in words:
+            for b in words:
                 if a.word == b.word:
                     continue
                 combined = f"{a.word}{b.word}"

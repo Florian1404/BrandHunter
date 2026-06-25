@@ -1,5 +1,6 @@
 import urllib.parse
 
+
 def build_research_links(name: str) -> dict[str, str]:
     q = urllib.parse.quote_plus(name)
     google_q = urllib.parse.quote_plus(f'"{name}"')

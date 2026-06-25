@@ -10,8 +10,10 @@ GENERIC_WORDS = [
     "experts", "pro", "plus", "24", "360", "center", "global",
 ]
 
+
 def title_word(word: str) -> str:
     return "".join(part[:1].upper() + part[1:].lower() for part in word.split())
+
 
 def slugify(name: str) -> str:
     label = name.lower()
@@ -25,6 +27,7 @@ def slugify(name: str) -> str:
     for src, dst in replacements.items():
         label = label.replace(src, dst)
     return "".join(ch for ch in label if ch.isalnum() or ch == "-").strip("-")
+
 
 def is_clean(name: str) -> bool:
     slug = slugify(name)

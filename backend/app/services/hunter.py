@@ -1,14 +1,26 @@
 from app.models.schemas import HuntRequest, HuntResponse, BrandCandidate
-from app.plugins.sources.seed_source import get_terms
-from app.services.generator import generate_candidates
+from app.services.word_repository import list_words
+from app.services.generator import generate_candidates_from_words
 from app.plugins.checkers.domain_checker import check_domains
 from app.plugins.jury.heuristic_jury import judge_name
 from app.services.research_links import build_research_links
 
+
 def run_hunt(request: HuntRequest) -> HuntResponse:
-    terms = get_terms(request.concepts, request.languages)
-    raw_candidates = generate_candidates(
-        terms=terms,
+    terms = []
+    for concept in request.concepts:
+        terms.extend(list_words(q=concept, limit=200))
+
+    # remove duplicates
+    seen = set()
+    unique_terms = []
+    for item in terms:
+        if item.id not in seen and item.language in request.languages:
+            seen.add(item.id)
+            unique_terms.append(item)
+
+    raw_candidates = generate_candidates_from_words(
+        words=unique_terms,
         include_suffixes=request.include_suffixes,
         include_compounds=request.include_compounds,
         max_candidates=request.max_candidates,

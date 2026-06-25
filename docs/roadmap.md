@@ -1,32 +1,20 @@
 # Roadmap
 
-## 0.1.0
-
-* FastAPI backend
-* basic web UI
-* semantic seed source
-* multilingual and mythology inspired terms
-* RDAP domain check
-* heuristic jury
-* CSV export
-
 ## 0.2.0
 
-* persistent SQLite database
-* source importer CLI
-* better scoring weights
-* config file support
-* issue templates
+* SQLite semantic database
+* Web word editor
+* DB based brand hunt
+* Seed words
+* Docker volume for persistence
 
 ## 0.3.0
 
-* OpenAI jury plugin
-* concept graph visualization
-* richer semantic explorer
+* Importers for Wiktionary, OpenThesaurus and Wikidata
+* Better semantic scoring
+* Export reports
 
-## 1.0.0
+## 0.5.0
 
-* production ready Docker setup
-* authentication
-* saved projects
-* PDF reports
+* Neo4j branch
+* Graph explorer

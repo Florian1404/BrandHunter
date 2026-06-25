@@ -1,0 +1,35 @@
+<!-- Quick and dirty UI block für backend/app/frontend.py -->
+
+<section class="card">
+  <h2>Importer</h2>
+  <p class="muted">Import simple word lists. Format: word or word;meaning or word<TAB>meaning.</p>
+  <label>Source URL or local path inside container</label>
+  <input id="importUrl" placeholder="leave empty for built-in importer seed">
+  <label>Language</label>
+  <input id="importLang" value="en">
+  <label>Limit</label>
+  <input id="importLimit" type="number" value="500">
+  <button onclick="runImport()">Import words</button>
+  <div id="importStatus" class="muted"></div>
+</section>
+
+<script>
+async function runImport() {
+  const payload = {
+    source_url: document.getElementById('importUrl').value || null,
+    language: document.getElementById('importLang').value || 'en',
+    limit: parseInt(document.getElementById('importLimit').value || '500'),
+    dry_run: false
+  };
+  const s = document.getElementById('importStatus');
+  s.textContent = 'Importing...';
+  const res = await fetch('/api/import/wiktionary-simple', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  s.textContent = `Imported ${data.imported}, skipped ${data.skipped}, scanned ${data.scanned}`;
+  loadWords();
+}
+</script>

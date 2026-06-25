@@ -1,0 +1,7 @@
+# In backend/app/api/routes.py ergänzen:
+
+from app.api.import_routes import router as import_router
+
+# direkt nach router = APIRouter() einfügen:
+
+router.include_router(import_router)

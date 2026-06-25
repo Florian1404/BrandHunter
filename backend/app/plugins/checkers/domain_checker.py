@@ -12,12 +12,13 @@ RDAP_ENDPOINTS = {
     "tech": "https://rdap.nic.tech/domain/{domain}",
 }
 
+
 def rdap_status(domain: str, timeout: float = 8.0) -> str:
     tld = domain.rsplit(".", 1)[-1].lower()
     endpoint = RDAP_ENDPOINTS.get(tld)
     if not endpoint:
         return "unknown"
-    req = urllib.request.Request(endpoint.format(domain=domain), headers={"User-Agent": "BrandHunterAI/0.1"})
+    req = urllib.request.Request(endpoint.format(domain=domain), headers={"User-Agent": "BrandHunterAI/0.2"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             if 200 <= resp.status < 300:
@@ -32,12 +33,14 @@ def rdap_status(domain: str, timeout: float = 8.0) -> str:
     except Exception:
         return "unknown"
 
+
 def dns_has_record(domain: str) -> bool:
     try:
         socket.gethostbyname(domain)
         return True
     except socket.gaierror:
         return False
+
 
 def check_one(domain: str) -> str:
     status = rdap_status(domain)
@@ -48,6 +51,7 @@ def check_one(domain: str) -> str:
     if dns_has_record(domain):
         return "belegt"
     return "unbekannt/moeglich frei"
+
 
 def check_domains(slug: str, tlds: list[str], delay: float = 0.15) -> list[DomainResult]:
     results = []

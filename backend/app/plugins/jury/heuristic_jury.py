@@ -1,5 +1,6 @@
 from app.services.text import slugify, BAD_SUBSTRINGS, GENERIC_WORDS
 
+
 def judge_name(name: str, domain_statuses: list[str]) -> tuple[int, str, list[str]]:
     slug = slugify(name)
     lower = name.lower()

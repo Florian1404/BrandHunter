@@ -1,33 +1,29 @@
 # BrandHunter AI
 
-**Semantic brand discovery for humans who are done with pimmelige syllable generators.**
+Semantic brand discovery for founders, agencies and makers.
 
-BrandHunter AI helps founders, agencies and makers discover meaningful brand names using semantics, multilingual word sources, mythology, etymology inspired concept paths and automated availability checks.
+BrandHunter AI helps you discover meaningful brand names using semantics, multilingual word sources, mythology, domain checks and a troll resistant naming jury.
 
-## What makes it different
+## Features
 
-Most name generators smash random syllables together until everything sounds like a pharmaceutical side effect.
-
-BrandHunter starts with meaning:
-
-* concepts such as orientation, trust, clarity, automation or craft
-* multilingual terms from German, English, Italian, Spanish, Nordic, Greek and Celtic sources
-* mythology inspired terms and symbols
-* domain checks via RDAP and DNS fallback
-* research links for DPMA, EUIPO, Google, GitHub, LinkedIn and Handelsregister
-* heuristic jury with phone test, beer test, troll test and pharma filter
 * FastAPI backend
-* lightweight web frontend
+* SQLite semantic word database
+* Web based word editor
+* Semantic search
+* Brand candidate generator
+* Domain checks via RDAP and DNS fallback
+* Research links for DPMA, EUIPO, Google, GitHub, LinkedIn and Handelsregister
+* Beer test, phone test, troll test and pharma filter
+* Docker setup
 * CSV export
-* plugin friendly architecture
 
-## Quickstart with Docker
+## Quickstart
 
 ```bash
 docker compose up --build
 ```
 
-Then open:
+Open:
 
 ```text
 http://localhost:8000
@@ -39,28 +35,22 @@ API docs:
 http://localhost:8000/docs
 ```
 
-## Local development
+## First steps
+
+1. Open the web UI.
+2. Click **Init and seed DB**.
+3. Search words like `orientation`, `trust`, `bridge` or `star`.
+4. Add your own semantic terms.
+5. Run the Brand Hunt.
+
+## Git
 
 ```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+git add .
+git commit -m "Release v0.2.0 sqlite semantic database"
+git push
 ```
-
-## Example API request
-
-```bash
-curl -X POST http://localhost:8000/api/hunt ^
-  -H "Content-Type: application/json" ^
-  -d "{\"concepts\":[\"orientation\",\"trust\"],\"max_candidates\":50}"
-```
-
-## Roadmap
-
-See [docs/roadmap.md](docs/roadmap.md).
 
 ## Legal note
 
-BrandHunter AI is **not legal advice** and does not replace a trademark lawyer. It is a research and prefiltering tool.
+BrandHunter AI is not legal advice and does not replace a trademark lawyer.

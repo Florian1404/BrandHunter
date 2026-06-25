@@ -2,6 +2,7 @@ import csv
 import io
 from app.models.schemas import BrandCandidate
 
+
 def results_to_csv(results: list[BrandCandidate]) -> str:
     output = io.StringIO()
     fieldnames = ["name", "slug", "score", "verdict", "origin", "meanings", "categories", "notes", "domains", "dpma", "euipo", "google"]
